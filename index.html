@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DENT PRO TAKİP FORMU</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="print-area">
+      <header>
+        <div class="logo-container">
+          <img
+            src="dent pro logo.png"
+            alt="DENT PRO LOGO"
+            class="header-logo"
+          />
+        </div>
+
+        <div class="contact-info">
+          <span>İLETİŞİM: GSM:0555 812 32 24</span>
+          <span>Mail:dentpromaslak@gmail.com</span>
+          <span
+            >ADRES:Maslak Mahallesi AOS 2.Ks 12.sk No:435/436
+            Sarıyer/İstanbul</span
+          >
+        </div>
+      </header>
+
+      <main>
+        <div id="Form1" class="tab-content active">
+          <h2>İŞ TAKİP FORMU</h2>
+          <form id="is-takip-formu">
+            <div class="form-grid">
+              <label>SERVİSE GİRİŞ TARİHİ:</label>
+              <input type="date" id="girisTarihi" />
+              <label>ARAÇ MARKA MODEL/KM:</label>
+              <input type="text" id="aracModel" />
+              <label>ARAÇ PLAKA:</label>
+              <input type="text" id="aracPlaka" />
+              <label>MÜŞTERİ AD/SOYAD:</label>
+              <input type="text" id="musteriAd" />
+              <label>MÜŞTERİ İLETİŞİM:</label>
+              <input type="text" id="musteriIletisim" />
+            </div>
+
+            <h3>YAPILAN İŞLEM, FİYAT</h3>
+            <div id="islem-listesi">
+              <div class="islem-satiri">
+                <input
+                  type="text"
+                  placeholder="Yapılan İşlem"
+                  class="islem-adi"
+                />
+                <input type="number" placeholder="Fiyat" class="islem-fiyat" />
+              </div>
+            </div>
+            <button type="button" id="islem-ekle-btn" class="ekle-btn">
+              İşlem Ekle
+            </button>
+            <div class="toplam-bolumu">
+              <h3>TOPLAM: <span id="toplam-fiyat">0</span> TL</h3>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" id="kaydet-btn">Formu Kaydet</button>
+              <button type="button" id="pdf-indir-btn">Tümünü PDF İndir</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="Mekanik" class="tab-content">
+          <h2>İŞ TAKİP FORMU MEKANİK</h2>
+          <form id="mekanik-formu">
+            <h3>YAPILAN MEKANİK İŞLEM, FİYAT</h3>
+            <div id="mekanik-islem-listesi">
+              <div class="islem-satiri">
+                <input
+                  type="text"
+                  placeholder="Yapılan İşlem"
+                  class="islem-adi"
+                />
+                <input
+                  type="number"
+                  placeholder="Fiyat"
+                  class="mekanik-islem-fiyat"
+                />
+              </div>
+            </div>
+            <button type="button" id="mekanik-islem-ekle-btn" class="ekle-btn">
+              İşlem Ekle
+            </button>
+            <div class="toplam-bolumu">
+              <h3>
+                MEKANİK TOPLAM: <span id="mekanik-toplam-fiyat">0</span> TL
+              </h3>
+            </div>
+          </form>
+        </div>
+
+        <div id="Fotograflar" class="tab-content">
+          <h2>FOTOĞRAFLAR</h2>
+          <p>
+            Yüklenecek fotoğrafları seçin (Birden fazla/Sınırsız seçilebilir):
+          </p>
+          <input type="file" id="foto-yukle" accept="image/*" multiple />
+          <div id="foto-onizleme-alani"></div>
+        </div>
+
+        <div id="Kayitlar" class="tab-content">
+          <h2>KAYDEDİLMİŞ FORMLAR</h2>
+          <div id="kayitlar-listesi">
+            <p>Henüz kaydedilmiş form bulunmamaktadır.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-link active" data-page="Form1">FORM 1.SAYFA</button>
+      <button class="tab-link" data-page="Mekanik">MEKANİK</button>
+      <button class="tab-link" data-page="Fotograflar">FOTOĞRAFLAR</button>
+      <button class="tab-link" data-page="Kayitlar">KAYITLAR</button>
+    </nav>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
